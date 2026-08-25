@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   description: siteConfig.description,
 };
 
+// Depende de dados do Supabase obtidos em tempo de execução, por isso não pode ser pré-renderizada estaticamente
+export const dynamic = "force-dynamic";
+
 export default async function Page() {
   const supabase = createClient();
 

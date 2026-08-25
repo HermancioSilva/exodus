@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   description: "Conheça a história, missão, visão, valores e diretrizes da empresa.",
 };
 
+// Depende de dados do Supabase obtidos em tempo de execução, por isso não pode ser pré-renderizada estaticamente
+export const dynamic = "force-dynamic";
+
 export default async function SobrePage() {
   const supabase = createClient();
 
@@ -80,7 +83,7 @@ export default async function SobrePage() {
                   id={`sec-${item.id}`}
                   title={item.titulo}
                   headingType={headingType}
-                  publicationType={item.tipo_conteudo?.tipo || "Institucional"}
+                  publicationType={item.tipo_conteudo?.[0]?.tipo || "Institucional"}
                   content={item.descricao}
                   images={formattedImages}
                   isAccordion={isSubtitle}

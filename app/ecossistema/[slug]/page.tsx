@@ -14,6 +14,9 @@ interface EcossistemaDetailPageProps {
   }>;
 }
 
+// Depende de dados do Supabase obtidos em tempo de execução, por isso não pode ser pré-renderizada estaticamente
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({ params }: EcossistemaDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   const supabase = createClient();

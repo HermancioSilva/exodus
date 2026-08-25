@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   description: "Acompanhe todas as novidades e artigos da nossa empresa.",
 };
 
+// Depende de dados do Supabase obtidos em tempo de execução, por isso não pode ser pré-renderizada estaticamente
+export const dynamic = "force-dynamic";
+
 export default async function PostsPage() {
   const supabase = createClient();
 

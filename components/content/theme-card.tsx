@@ -1,9 +1,19 @@
 "use client";
 
+import { Building2, Layers, Home, Briefcase, Sparkles, Code, type LucideIcon } from "lucide-react";
 import { Tema, TemaImagem } from "@/data/dummy-themes";
 import { ContentImage } from "@/components/content/content-image";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+
+const iconMap: Record<string, LucideIcon> = {
+  Building2,
+  Layers,
+  Home,
+  Briefcase,
+  Sparkles,
+  Code,
+};
 
 interface ThemeCardProps {
   tema: Tema;
@@ -12,7 +22,7 @@ interface ThemeCardProps {
 }
 
 export function ThemeCard({ tema, imagens = [], className }: ThemeCardProps) {
-  const IconeTema = tema.icone;
+  const IconeTema = iconMap[tema.icone] ?? Layers;
 
   // Filtrar apenas as imagens pertencentes a este ID de tema
   const imagensDoTema = imagens.filter((img) => img.tema_id === tema.id);

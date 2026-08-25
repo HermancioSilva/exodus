@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   description: "Conheça as plataformas e produtos desenvolvidos no nosso ecossistema.",
 };
 
+// Depende de dados do Supabase obtidos em tempo de execução, por isso não pode ser pré-renderizada estaticamente
+export const dynamic = "force-dynamic";
+
 export default async function EcossistemaPage() {
   const supabase = createClient();
 
