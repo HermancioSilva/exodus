@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import { Metadata } from "next";
 import { Mail, Phone, MapPin, Globe, Headset, MessageSquare } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
