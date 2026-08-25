@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   description: "Entre em contacto connosco através dos nossos canais oficiais.",
 };
 
+// Depende de dados do Supabase obtidos em tempo de execução, por isso não pode ser pré-renderizada estaticamente
+export const dynamic = "force-dynamic";
+
 // Mapeamento auxiliar de ícones de acordo com o tipo de contacto
 function getContactIcon(tipo: string) {
   const tipoLower = tipo.toLowerCase();

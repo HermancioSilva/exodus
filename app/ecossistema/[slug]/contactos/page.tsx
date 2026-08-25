@@ -12,6 +12,9 @@ interface ContactosProjectoPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Depende de dados do Supabase obtidos em tempo de execução, por isso não pode ser pré-renderizada estaticamente
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({ params }: ContactosProjectoPageProps): Promise<Metadata> {
   const { slug } = await params;
   return {
